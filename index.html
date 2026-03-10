@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>BUG WHATSAPP MZBLZX</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+overflow:hidden;
+background:url("background.png") center/cover;
+}
+
+.container{
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,0.1);
+padding:60px;
+border-radius:25px;
+text-align:center;
+width:500px;
+box-shadow:0 0 60px rgba(0,255,150,0.3);
+}
+
+h2{
+margin-bottom:25px;
+letter-spacing:3px;
+}
+
+input{
+width:100%;
+padding:15px;
+border-radius:12px;
+border:none;
+outline:none;
+font-size:16px;
+background:rgba(255,255,255,0.1);
+color:white;
+margin-top:10px;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:10px;
+background:#00ff88;
+font-weight:bold;
+cursor:pointer;
+}
+
+.info{
+margin-top:20px;
+font-size:13px;
+color:#ccc;
+}
+
+.hidden{
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bg-audio" autoplay loop>
+<source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LOGIN PAGE -->
+<div class="container" id="login">
+
+<h2>LOGIN PANEL</h2>
+
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p class="info" id="error"></p>
+
+</div>
+
+<!-- DASHBOARD -->
+<div class="container hidden" id="panel">
+
+<h2>BUG WHATSAPP MZBLZX</h2>
+
+<input type="text" id="nomor" placeholder="Masukkan nomor 628xxxx">
+
+<p class="info">Tekan ENTER untuk mengirim</p>
+
+</div>
+
+<script>
+
+const audio = document.getElementById("bg-audio");
+document.addEventListener("click",()=>audio.play());
+
+/* LOGIN SYSTEM */
+
+function login(){
+
+let user = document.getElementById("username").value;
+let pass = document.getElementById("password").value;
+
+if(user === "admin" && pass === "12345"){
+
+document.getElementById("login").classList.add("hidden");
+document.getElementById("panel").classList.remove("hidden");
+
+}else{
+
+document.getElementById("error").innerText = "Username atau password salah";
+
+}
+
+}
+
+/* WA SENDER */
+
+document.getElementById("nomor").addEventListener("keyup", async function(e){
+
+if(e.key === "Enter"){
+
+let nomor = this.value;
+
+let response = await fetch("text.txt");
+let pesan = await response.text();
+
+let link = "https://wa.me/" + nomor + "?text=" + encodeURIComponent(pesan);
+
+window.location.href = link;
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
